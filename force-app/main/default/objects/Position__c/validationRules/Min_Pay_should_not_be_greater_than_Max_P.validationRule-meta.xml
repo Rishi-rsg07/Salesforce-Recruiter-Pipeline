@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Min_Pay_should_not_be_greater_than_Max_P</fullName>
+    <active>true</active>
+    <errorConditionFormula>Min_Pay__c &gt; Max__c</errorConditionFormula>
+    <errorDisplayField>Min_Pay__c</errorDisplayField>
+    <errorMessage>Minimum Pay can&apos;t be greater than Maximum Pay</errorMessage>
+</ValidationRule>

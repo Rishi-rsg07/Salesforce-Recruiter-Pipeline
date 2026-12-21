@@ -1,0 +1,11 @@
+<apex:page showHeader="false" sidebar="false" standardStylesheets="false"
+           applyHtmlTag="false" applyBodyTag="false" docType="html-5.0">
+<html>
+<head><title>Thank you</title></head>
+<body style="font-family:Arial,sans-serif;text-align:center;padding:60px;">
+    <h1>Application received</h1>
+    <p>Thanks for applying. We will be in touch soon.</p>
+    <a href="JobBoard">Back to open positions</a>
+</body>
+</html>
+</apex:page>

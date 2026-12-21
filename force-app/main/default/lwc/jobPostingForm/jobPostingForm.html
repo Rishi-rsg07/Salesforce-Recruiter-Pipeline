@@ -1,0 +1,14 @@
+<template>
+    <lightning-card title="Create Job Posting" icon-name="standard:announcement">
+        <lightning-record-edit-form object-api-name="Job_Posting__c" onsuccess={handleSuccess}>
+            <lightning-messages></lightning-messages>
+            <div class="slds-var-p-horizontal_medium">
+                <lightning-input-field field-name="Name"></lightning-input-field>
+                <lightning-input-field field-name="Position__c"></lightning-input-field>
+                <lightning-input-field field-name="Employement_Website__c" value={recordId}></lightning-input-field>
+                <lightning-button class="slds-var-m-top_small" type="submit" variant="brand"
+                    label="Save"></lightning-button>
+            </div>
+        </lightning-record-edit-form>
+    </lightning-card>
+</template>

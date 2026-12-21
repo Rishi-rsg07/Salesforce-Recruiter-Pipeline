@@ -1,0 +1,34 @@
+<template>
+    <lightning-card title="Application Explorer" icon-name="standard:contract">
+        <div class="slds-var-p-horizontal_medium">
+            <div class="slds-grid slds-gutters slds-wrap slds-var-m-bottom_small">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <lightning-input type="search" label="Candidate name" onchange={handleSearch}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <lightning-combobox label="Status" value={status} options={statusOptions}
+                        onchange={handleStatus}></lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3">
+                    <label class="slds-form-element__label">Minimum average rating</label>
+                    <div>
+                        <c-rating-stars value={minRating} onratingchange={handleRating}></c-rating-stars>
+                    </div>
+                </div>
+            </div>
+
+            <p class="slds-text-body_small slds-var-m-bottom_x-small">{resultLabel}</p>
+
+            <template lwc:if={error}>
+                <p class="slds-text-color_error">{errorMessage}</p>
+            </template>
+            <template lwc:elseif={hasRows}>
+                <lightning-datatable key-field="id" data={rows} columns={columns}
+                    hide-checkbox-column></lightning-datatable>
+            </template>
+            <template lwc:else>
+                <p>No applications match these filters.</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

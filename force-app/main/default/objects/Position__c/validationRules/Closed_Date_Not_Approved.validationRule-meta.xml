@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Closed_Date_Not_Approved</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND( ISBLANK( Close_Date__c ) , OR( ISPICKVAL( Status__c , &apos;Closed-Filled&apos;) , ISPICKVAL( Status__c , &apos;Closed-Not Approved&apos;)) )</errorConditionFormula>
+    <errorDisplayField>Close_Date__c</errorDisplayField>
+    <errorMessage>Close Date is NOT specified</errorMessage>
+</ValidationRule>

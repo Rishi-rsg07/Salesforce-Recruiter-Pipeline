@@ -1,0 +1,24 @@
+<apex:page standardController="Job_Application__c" renderAs="pdf"
+           showHeader="false" sidebar="false" standardStylesheets="false" applyBodyTag="false">
+<head>
+    <style>
+        @page { size: A4; margin: 25mm; }
+        body { font-family: 'Arial Unicode MS', sans-serif; font-size: 14px; color: #1b2733; }
+        h1 { font-size: 24px; color: #0b3d6b; border-bottom: 2px solid #0b3d6b; padding-bottom: 8px; }
+        .date { color: #5b6b7b; margin: 16px 0 32px; }
+        .body { font-size: 16px; line-height: 1.6; }
+    </style>
+</head>
+<body>
+    <h1>Offer Letter</h1>
+    <div class="date">
+        <apex:outputText value="{0,date,dd MMMM yyyy}">
+            <apex:param value="{!TODAY()}"/>
+        </apex:outputText>
+    </div>
+    <div class="body">
+        Congratulations {!Job_Application__c.Candidate__r.Candidate_Name__c}, you have been
+        selected for the role of {!Job_Application__c.Position__r.Name}.
+    </div>
+</body>
+</apex:page>

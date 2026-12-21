@@ -1,0 +1,11 @@
+<template>
+    <div role="group" aria-label="Minimum rating">
+        <template for:each={stars} for:item="star">
+            <button key={star.value} type="button" class={star.cssClass} data-value={star.value} aria-label={star.label}
+                onclick={handleClick}>
+                &#9733;
+            </button>
+        </template>
+        <span class="slds-var-m-left_x-small slds-text-body_small">{summary}</span>
+    </div>
+</template>

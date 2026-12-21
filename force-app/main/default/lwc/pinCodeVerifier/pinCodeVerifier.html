@@ -1,0 +1,28 @@
+<template>
+    <lightning-card title="Pin Code Check" icon-name="standard:location">
+        <div class="slds-var-p-horizontal_medium">
+            <lightning-button label="Verify with postal API" variant="brand" onclick={handleVerify}
+                disabled={isLoading}></lightning-button>
+
+            <template lwc:if={isLoading}>
+                <p class="slds-var-m-top_small">Checking...</p>
+            </template>
+
+            <template lwc:if={result}>
+                <div class="slds-var-m-top_small">
+                    <p>Pin code: <strong>{result.pinCode}</strong></p>
+                    <template lwc:if={result.found}>
+                        <p>Place: {result.placeName}</p>
+                        <p>State from API: {result.apiState}</p>
+                        <p>Saved state: {result.savedState}</p>
+                    </template>
+                    <p class={messageClass}>{result.message}</p>
+                </div>
+            </template>
+
+            <template lwc:if={errorMessage}>
+                <p class="slds-text-color_error slds-var-m-top_small">{errorMessage}</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

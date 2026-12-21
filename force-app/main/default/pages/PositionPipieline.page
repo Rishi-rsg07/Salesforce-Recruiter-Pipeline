@@ -1,0 +1,47 @@
+<apex:page standardController="Position__c" extensions="PositionPipelineExt"
+           lightningStylesheets="true">
+    <style>
+        .head { padding: 8px 4px 16px; }
+        .head h1 { margin: 0 0 4px; font-size: 20px; }
+        .meta { color: #5b6b7b; font-size: 13px; }
+        .board { display: flex; gap: 12px; align-items: flex-start; }
+        .col { flex: 1; min-width: 0; background: #f4f6f9; border-radius: 8px;
+               border-top: 4px solid #8a99a8; padding: 8px; }
+        .col.review { border-top-color: #0b6bcb; }
+        .col.interview { border-top-color: #e8a317; }
+        .col.offer { border-top-color: #2e844a; }
+        .col.rejected { border-top-color: #ba0517; }
+        .col h3 { margin: 4px 4px 8px; font-size: 14px; }
+        .card { background: #fff; border: 1px solid #dde3ea; border-radius: 6px;
+                padding: 8px 10px; margin-bottom: 8px; font-size: 13px; }
+        .card a { font-weight: bold; text-decoration: none; }
+        .empty { color: #8a99a8; font-size: 12px; padding: 4px; }
+    </style>
+
+    <div class="head">
+        <h1>{!Position__c.Name}</h1>
+        <div class="meta">
+            <apex:outputField value="{!Position__c.Functional_Area__c}"/> |
+            Status: <apex:outputField value="{!Position__c.Status__c}"/> |
+            {!totalApps} application(s)
+        </div>
+    </div>
+
+    <div class="board">
+        <apex:repeat value="{!columns}" var="col">
+            <div class="col {!col.cssClass}">
+                <h3>{!col.label} ({!col.total})</h3>
+                <apex:outputPanel rendered="{!col.total == 0}">
+                    <div class="empty">No applications</div>
+                </apex:outputPanel>
+                <apex:repeat value="{!col.apps}" var="a">
+                    <div class="card">
+                        <a href="/lightning/r/Job_Application__c/{!a.Id}/view" target="_top">{!a.Name}</a><br/>
+                        {!a.Candidate__r.Candidate_Name__c}<br/>
+                        Rating: {!IF(ISBLANK(a.Avg_Rating_Number__c), 'No reviews yet', TEXT(a.Avg_Rating_Number__c))}
+                    </div>
+                </apex:repeat>
+            </div>
+        </apex:repeat>
+    </div>
+</apex:page>

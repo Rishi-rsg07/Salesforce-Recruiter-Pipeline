@@ -1,0 +1,54 @@
+<apex:page standardController="Job_Application__c" extensions="ApplicationScorecardExt"
+           renderAs="pdf" showHeader="false" sidebar="false"
+           standardStylesheets="false" applyBodyTag="false">
+<head>
+    <style>
+        @page { size: A4; margin: 18mm; }
+        body { font-family: 'Arial Unicode MS', sans-serif; font-size: 12px; color: #1b2733; }
+        h1 { font-size: 20px; margin: 0 0 4px; }
+        h2 { font-size: 14px; margin: 18px 0 6px; border-bottom: 1px solid #0b3d6b; color: #0b3d6b; }
+        table { width: 100%; border-collapse: collapse; }
+        td, th { padding: 6px; text-align: left; border: 1px solid #c9d1d9; }
+        th { background-color: #eef2f6; }
+        .label { width: 30%; font-weight: bold; background-color: #f6f8fa; }
+        .small { color: #5b6b7b; font-size: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Application Scorecard</h1>
+    <div class="small">{!app.Name} | generated {!generatedOn}</div>
+
+    <h2>Candidate and position</h2>
+    <table>
+        <tr><td class="label">Candidate</td><td>{!app.Candidate__r.Candidate_Name__c}</td></tr>
+        <tr><td class="label">Email</td><td>{!app.Candidate__r.Email__c}</td></tr>
+        <tr><td class="label">Position</td><td>{!app.Position__r.Name}</td></tr>
+        <tr><td class="label">Status</td><td>{!app.Status__c}</td></tr>
+    </table>
+
+    <h2>Rating summary</h2>
+    <table>
+        <tr><td class="label">Reviews</td><td>{!app.No_of_Reviews__c}</td></tr>
+        <tr><td class="label">Average rating</td><td>{!app.Avg_Rating_Number__c}</td></tr>
+        <tr><td class="label">Highest / lowest</td><td>{!app.Highest_Rating__c} / {!app.Lowest_Rating__c}</td></tr>
+        <tr><td class="label">Outcome</td><td>{!verdict}</td></tr>
+    </table>
+
+    <h2>Reviews</h2>
+    <apex:outputPanel rendered="{!reviews.size == 0}">
+        <p>No reviews recorded for this application.</p>
+    </apex:outputPanel>
+    <apex:outputPanel rendered="{!reviews.size > 0}">
+        <table>
+            <tr><th>Review</th><th>Rating</th><th>Date</th></tr>
+            <apex:repeat value="{!reviews}" var="r">
+                <tr>
+                    <td>{!r.Name}</td>
+                    <td>{!r.Rating__c}</td>
+                    <td><apex:outputField value="{!r.CreatedDate}"/></td>
+                </tr>
+            </apex:repeat>
+        </table>
+    </apex:outputPanel>
+</body>
+</apex:page>

@@ -1,0 +1,30 @@
+<apex:page standardController="Position__c" showHeader="false" sidebar="false"
+           standardStylesheets="false" applyHtmlTag="false" applyBodyTag="false" docType="html-5.0">
+<html>
+<head>
+    <title>{!Position__c.Name}</title>
+    <style>
+        body{font-family:Arial,sans-serif;margin:0;background:#f4f6f9;color:#1b2733}
+        .wrap{max-width:860px;margin:0 auto;padding:16px}
+        .card{background:#fff;border:1px solid #dde3ea;border-radius:8px;padding:16px;margin:12px 0}
+        .btn{display:inline-block;background:#0b6bcb;color:#fff;padding:8px 16px;border-radius:4px;text-decoration:none}
+        .meta{color:#5b6b7b;font-size:14px}
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <div class="card">
+            <h1>{!Position__c.Name}</h1>
+            <p class="meta">
+                <apex:outputField value="{!Position__c.Functional_Area__c}"/> |
+                <apex:outputField value="{!Position__c.Job_Level__c}"/> |
+                <apex:outputField value="{!Position__c.Job_Type__c}"/>
+            </p>
+            <p>Closes: <apex:outputField value="{!Position__c.Close_Date__c}"/></p>
+            <a class="btn" href="ApplyForm?id={!Position__c.Id}">Apply now</a>
+        </div>
+        <a href="JobBoard">Back to all positions</a>
+    </div>
+</body>
+</html>
+</apex:page>

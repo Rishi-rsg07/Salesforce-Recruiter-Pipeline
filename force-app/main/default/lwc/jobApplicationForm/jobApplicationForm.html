@@ -1,0 +1,14 @@
+<template>
+    <lightning-card title="New Job Application" icon-name="standard:contract">
+        <lightning-record-edit-form object-api-name="Job_Application__c" onsuccess={handleSuccess}>
+            <lightning-messages></lightning-messages>
+            <div class="slds-var-p-horizontal_medium">
+                <lightning-input-field field-name="Candidate__c" value={recordId}></lightning-input-field>
+                <lightning-input-field field-name="Position__c"></lightning-input-field>
+                <lightning-input-field field-name="Status__c"></lightning-input-field>
+                <lightning-button class="slds-var-m-top_small" type="submit" variant="brand"
+                    label="Save"></lightning-button>
+            </div>
+        </lightning-record-edit-form>
+    </lightning-card>
+</template>

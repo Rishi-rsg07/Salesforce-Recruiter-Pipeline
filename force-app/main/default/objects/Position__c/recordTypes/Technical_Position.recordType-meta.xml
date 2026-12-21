@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Technical_Position</fullName>
+    <active>true</active>
+    <compactLayoutAssignment>Custom_Position_Layout</compactLayoutAssignment>
+    <label>Technical Position</label>
+    <picklistValues>
+        <picklist>Functional_Area__c</picklist>
+        <values>
+            <fullName>Finance</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>HR</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>IT</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Warehousing</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Job_Level__c</picklist>
+        <values>
+            <fullName>Entry Level %28Fresher%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Experienced %282-5 yrs%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Veteran %285yrs%2B%29</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Job_Type__c</picklist>
+        <values>
+            <fullName>Contract-Based</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Full-Time</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Internship</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Location__c</picklist>
+        <values>
+            <fullName>Bangalore</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Gurugram</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hyderabad</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Noida</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>San Jose</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Toronto</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>Status__c</picklist>
+        <values>
+            <fullName>Closed %28Cancelled%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Closed %28Filled%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Closed %28Not Approved%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>New Position</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Open %28Approved%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Pending Approval</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+    <picklistValues>
+        <picklist>working_Days__c</picklist>
+        <values>
+            <fullName>Full Week %285 Days%29</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Hybrid %283 Days In-Office%2C 2 Days WFH%29</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

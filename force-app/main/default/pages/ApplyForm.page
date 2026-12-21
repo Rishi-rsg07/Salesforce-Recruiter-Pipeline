@@ -1,0 +1,37 @@
+<apex:page controller="ApplyFormController" showHeader="false" sidebar="false"
+           standardStylesheets="false" applyHtmlTag="false" applyBodyTag="false" docType="html-5.0">
+<html>
+<head>
+    <title>Apply</title>
+    <style>
+        body{font-family:Arial,sans-serif;margin:0;background:#f4f6f9;color:#1b2733}
+        .wrap{max-width:860px;margin:0 auto;padding:16px}
+        .card{background:#fff;border:1px solid #dde3ea;border-radius:8px;padding:16px;margin:12px 0}
+        p{margin:12px 0}
+        .btn{display:inline-block;background:#0b6bcb;color:#fff;padding:8px 16px;border-radius:4px;text-decoration:none;border:0;cursor:pointer}
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <h1>Apply for {!position.Name}</h1>
+        <apex:pageMessages />
+        <div class="card">
+            <apex:form rendered="{!position != null}">
+                <p>Full name<br/><apex:inputField value="{!candidate.Candidate_Name__c}"/></p>
+                <p>Email<br/><apex:inputField value="{!candidate.Email__c}"/></p>
+                <p>Phone<br/><apex:inputField value="{!candidate.Phone__c}"/></p>
+                <p>City<br/><apex:inputField value="{!candidate.City__c}"/></p>
+                <p>State<br/><apex:inputField value="{!candidate.State__c}"/></p>
+                <p>Pin code<br/><apex:inputField value="{!candidate.Pinl_Code__c}"/></p>
+                <p>Country<br/><apex:inputField value="{!candidate.Country__c}"/></p>
+                <p>Experience (in years)<br/><apex:inputField value="{!candidate.Experience_In_Years__c}"/></p>
+                <p>Education<br/><apex:inputField value="{!candidate.Education__c}"/></p>
+                <p>Cover letter<br/><apex:inputField value="{!application.Cover_Letter__c}"/></p>
+                <apex:commandButton value="Submit application" action="{!submit}" styleClass="btn"/>
+            </apex:form>
+        </div>
+        <a href="JobBoard">Back to all positions</a>
+    </div>
+</body>
+</html>
+</apex:page>

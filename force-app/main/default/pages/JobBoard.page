@@ -1,0 +1,35 @@
+<apex:page controller="JobBoardController" showHeader="false" sidebar="false"
+           standardStylesheets="false" applyHtmlTag="false" applyBodyTag="false" docType="html-5.0">
+<html>
+<head>
+    <title>Recruiter Careers</title>
+    <style>
+        body{font-family:Arial,sans-serif;margin:0;background:#f4f6f9;color:#1b2733}
+        .hero{background:#0b3d6b;color:#fff;padding:32px 24px}
+        .wrap{max-width:860px;margin:0 auto;padding:16px}
+        .card{background:#fff;border:1px solid #dde3ea;border-radius:8px;padding:16px;margin:12px 0}
+        .btn{display:inline-block;background:#0b6bcb;color:#fff;padding:8px 16px;border-radius:4px;text-decoration:none;border:0;cursor:pointer}
+        .meta{color:#5b6b7b;font-size:14px}
+    </style>
+</head>
+<body>
+    <div class="hero"><div class="wrap"><h1>Recruiter Careers</h1><p>Find your next role.</p></div></div>
+    <div class="wrap">
+        <apex:form >
+            <apex:inputText value="{!searchTerm}" html-placeholder="Search by position name"/>
+            <apex:commandButton value="Search" action="{!search}" styleClass="btn"/>
+        </apex:form>
+        <apex:outputPanel rendered="{!positions.size == 0}">
+            <p>No open positions match your search.</p>
+        </apex:outputPanel>
+        <apex:repeat value="{!positions}" var="p">
+            <div class="card">
+                <h3>{!p.Name}</h3>
+                <p class="meta">{!p.Functional_Area__c} | {!p.Job_Level__c} | {!p.Job_Type__c}</p>
+                <a class="btn" href="JobDetail?id={!p.Id}">View and apply</a>
+            </div>
+        </apex:repeat>
+    </div>
+</body>
+</html>
+</apex:page>
